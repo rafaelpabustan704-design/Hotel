@@ -24,7 +24,7 @@ export default function Hero({ onBookNow }: HeroProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-hotel-900/40 to-hotel-900/80" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pt-20">
         <p className="mb-6 inline-block rounded-full border border-gold-400/40 bg-white/10 px-6 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300 backdrop-blur-sm">
           Luxury Redefined
         </p>

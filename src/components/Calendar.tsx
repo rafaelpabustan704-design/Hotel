@@ -17,11 +17,6 @@ function toDateStr(d: Date): string {
   return d.toISOString().split('T')[0];
 }
 
-/** True when `day` (YYYY-MM-DD) falls within [checkIn, checkOut) */
-function isDateInRange(day: string, checkIn: string, checkOut: string): boolean {
-  return day >= checkIn && day < checkOut;
-}
-
 /** Get all calendar cells for a month view (includes leading/trailing days) */
 function getCalendarDays(year: number, month: number) {
   const firstDay = new Date(year, month, 1);
@@ -125,8 +120,6 @@ export function CustomerCalendar({ reservations, onDateSelect }: CustomerCalenda
     if (month === 11) { setMonth(0); setYear(year + 1); }
     else setMonth(month + 1);
   };
-
-  const selectedReservations = selectedDate ? (resMap.get(selectedDate) || []) : [];
 
   return (
     <div>

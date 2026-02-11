@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import {
   Wifi, Coffee, Tv, Bath, Users, Maximize, X, ChevronLeft, ChevronRight,
-  BedDouble, Ruler, Eye, Snowflake, ShowerHead, ConciergeBell, Check,
+  BedDouble, Ruler, Eye, Check,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */

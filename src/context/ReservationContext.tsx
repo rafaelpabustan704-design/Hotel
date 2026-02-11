@@ -9,102 +9,37 @@ interface ReservationContextType {
 
 const ReservationContext = createContext<ReservationContextType | undefined>(undefined);
 
-/* ---- Sample mock reservations ---- */
-const MOCK_RESERVATIONS: Reservation[] = [
-  {
-    id: 'mock-1',
-    fullName: 'Sophia Martinez',
-    email: 'sophia.martinez@email.com',
-    phone: '+1 (555) 234-5678',
-    checkIn: '2026-02-09',
-    checkOut: '2026-02-14',
-    roomType: 'Deluxe Room',
-    guests: 2,
-    specialRequests: 'Late check-in around 10 PM. Extra pillows please.',
-    createdAt: '2026-02-01T10:30:00.000Z',
-  },
-  {
-    id: 'mock-2',
-    fullName: 'James Anderson',
-    email: 'james.anderson@email.com',
-    phone: '+1 (555) 876-5432',
-    checkIn: '2026-02-10',
-    checkOut: '2026-02-15',
-    roomType: 'Executive Suite',
-    guests: 3,
-    specialRequests: 'Anniversary celebration — champagne and flowers in room.',
-    createdAt: '2026-02-03T14:15:00.000Z',
-  },
-  {
-    id: 'mock-3',
-    fullName: 'Emily Chen',
-    email: 'emily.chen@email.com',
-    phone: '+1 (555) 321-9876',
-    checkIn: '2026-02-11',
-    checkOut: '2026-02-14',
-    roomType: 'Presidential Suite',
-    guests: 2,
-    specialRequests: 'Airport pickup needed. Vegan meal options.',
-    createdAt: '2026-01-28T09:00:00.000Z',
-  },
-  {
-    id: 'mock-4',
-    fullName: 'Robert Williams',
-    email: 'robert.w@email.com',
-    phone: '+1 (555) 654-3210',
-    checkIn: '2026-02-08',
-    checkOut: '2026-02-13',
-    roomType: 'Deluxe Room',
-    guests: 1,
-    specialRequests: '',
-    createdAt: '2026-02-05T16:45:00.000Z',
-  },
-  {
-    id: 'mock-5',
-    fullName: 'Isabella Johnson',
-    email: 'isabella.j@email.com',
-    phone: '+1 (555) 789-0123',
-    checkIn: '2026-02-10',
-    checkOut: '2026-02-13',
-    roomType: 'Executive Suite',
-    guests: 4,
-    specialRequests: 'Adjoining rooms if possible. Two kids (ages 5 and 8).',
-    createdAt: '2026-02-07T11:20:00.000Z',
-  },
-];
-
 export function ReservationProvider({ children }: { children: ReactNode }) {
   const [reservations, setReservations] = useState<Reservation[]>(() => {
     const stored = localStorage.getItem('hotel-reservations');
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      return parsed.length > 0 ? parsed : MOCK_RESERVATIONS;
-    }
-    return MOCK_RESERVATIONS;
+    return stored ? JSON.parse(stored) : [];
   });
-
-  const persist = (updated: Reservation[]) => {
-    setReservations(updated);
-    localStorage.setItem('hotel-reservations', JSON.stringify(updated));
-  };
 
   const addReservation = useCallback(
     (data: Omit<Reservation, 'id' | 'createdAt'>) => {
-      const newReservation: Reservation = {
-        ...data,
-        id: crypto.randomUUID(),
-        createdAt: new Date().toISOString(),
-      };
-      persist([...reservations, newReservation]);
+      setReservations((prev) => {
+        const newReservation: Reservation = {
+          ...data,
+          id: crypto.randomUUID(),
+          createdAt: new Date().toISOString(),
+        };
+        const updated = [...prev, newReservation];
+        localStorage.setItem('hotel-reservations', JSON.stringify(updated));
+        return updated;
+      });
     },
-    [reservations],
+    [],
   );
 
   const deleteReservation = useCallback(
     (id: string) => {
-      persist(reservations.filter((r) => r.id !== id));
+      setReservations((prev) => {
+        const updated = prev.filter((r) => r.id !== id);
+        localStorage.setItem('hotel-reservations', JSON.stringify(updated));
+        return updated;
+      });
     },
-    [reservations],
+    [],
   );
 
   return (

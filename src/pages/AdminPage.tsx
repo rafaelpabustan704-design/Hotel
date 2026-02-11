@@ -32,7 +32,8 @@ type StatusFilter = 'all' | 'upcoming' | 'current' | 'past';
 type SortBy = 'newest' | 'oldest' | 'checkIn-asc' | 'checkIn-desc' | 'name-asc' | 'guests-desc';
 
 const roomTypes = ['All Rooms', 'Deluxe Room', 'Executive Suite', 'Presidential Suite'];
-const todayStr = new Date().toISOString().split('T')[0];
+const _now = new Date();
+const todayStr = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
 
 /* Total inventory per room type */
 const ROOM_INVENTORY = [

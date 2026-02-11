@@ -16,7 +16,8 @@ const ROOM_INVENTORY: { name: string; total: number; color: string; dot: string 
 
 export default function Availability({ onBookNow }: AvailabilityProps) {
   const { reservations } = useReservations();
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   /* Track the date selected on the calendar */
   const [selectedDate, setSelectedDate] = useState<string | null>(null);

@@ -94,7 +94,8 @@ export default function DiningReservationModal({
   if (!isOpen) return null;
 
   // Minimum date is today
-  const todayStr = new Date().toISOString().split('T')[0];
+  const _now = new Date();
+  const todayStr = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">

@@ -12,9 +12,12 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/** Return YYYY-MM-DD for a Date */
+/** Return YYYY-MM-DD for a Date (local timezone) */
 function toDateStr(d: Date): string {
-  return d.toISOString().split('T')[0];
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
 /** Get all calendar cells for a month view (includes leading/trailing days) */
@@ -47,7 +50,8 @@ function getCalendarDays(year: number, month: number) {
   return days;
 }
 
-/** Build a map: dateString -> Reservation[] for a given month */
+/** Build a map: dateString -> Reservation[] for a given month.
+ *  Includes both check-in and check-out dates so the full stay range is visible. */
 function buildReservationMap(
   reservations: Reservation[],
   year: number,
@@ -59,13 +63,19 @@ function buildReservationMap(
 
   for (const r of reservations) {
     // Skip reservations that don't overlap this month at all
-    if (r.checkOut <= monthStart || r.checkIn > monthEnd) continue;
+    if (r.checkOut < monthStart || r.checkIn > monthEnd) continue;
 
-    // Walk each day of the reservation that falls in this month
+    // Walk each day from check-in through check-out (inclusive)
     const start = new Date(r.checkIn + 'T00:00:00');
     const end = new Date(r.checkOut + 'T00:00:00');
-    const cursor = new Date(Math.max(start.getTime(), new Date(year, month, 1).getTime()));
-    const limit = new Date(Math.min(end.getTime(), new Date(year, month + 1, 1).getTime()));
+    const firstOfMonth = new Date(year, month, 1);
+    const firstOfNextMonth = new Date(year, month + 1, 1);
+
+    const cursor = new Date(Math.max(start.getTime(), firstOfMonth.getTime()));
+    // Include checkout day: use end + 1 day as the limit
+    const dayAfterEnd = new Date(end.getTime());
+    dayAfterEnd.setDate(dayAfterEnd.getDate() + 1);
+    const limit = new Date(Math.min(dayAfterEnd.getTime(), firstOfNextMonth.getTime()));
 
     while (cursor < limit) {
       const key = toDateStr(cursor);
